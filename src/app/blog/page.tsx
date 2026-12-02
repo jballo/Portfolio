@@ -1,17 +1,12 @@
-"use client";
-
 import Blogs from "./components/Blogs";
 
-
 export default function Blog() {
-    return (
-        <div className="flex flex-col w-full max-w-3xl mx-auto py-6 px-4 sm:px-6 lg:px-8 gap-12">
-            {/* Title Section */}
-            <section className="flex flex-col w-full">
-                <h2 className="text-4xl font-serif">My Blog Posts</h2>
-            </section>
-            {/* Blogs Section */}
-            <Blogs />
-        </div>
-    );
+  return (
+    <div className="flex flex-col gap-5 lg:gap-6">
+      <h1 className="font-serif text-4xl leading-[1.05] lg:text-[44px]">
+        My Blog Posts
+      </h1>
+      <Blogs />
+    </div>
+  );
 }

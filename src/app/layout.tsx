@@ -1,18 +1,18 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { DM_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/header";
-import { ThemesProvider } from "@/components/theme-provider";
+import RetroShell from "@/components/retro/RetroShell";
 import { Analytics } from "@vercel/analytics/next";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -23,26 +23,21 @@ export const metadata: Metadata = {
     "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnld6MB7bxmRPWeyrM9u3jw0TFsbGNUVd6JS4Al",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0b1026",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        suppressHydrationWarning
+        className={`${dmSans.variable} ${instrumentSerif.variable} font-sans antialiased`}
       >
-        <ThemesProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          <Header />
-          <main className="w-full h-full">{children}</main>
-        </ThemesProvider>
+        <RetroShell>{children}</RetroShell>
         <Analytics />
       </body>
     </html>

@@ -1,8 +1,3 @@
-"use client";
-
-import { Badge } from "@/atoms/badge";
-import { Button } from "@/atoms/button";
-import { Container, Globe } from "lucide-react";
 import Image from "next/image";
 
 interface Project {
@@ -109,59 +104,48 @@ const projects: Project[] = [
 
 export default function Projects() {
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {projects.map((project, index) => (
-        <div
-          key={index}
-          className="flex flex-col items-center w-full p-4 gap-5 border-1 border-gray-300 dark:border-neutral-700 rounded-lg"
-        >
+    <section className="grid grid-cols-1 gap-x-8 gap-y-9 md:grid-cols-2 md:gap-y-10">
+      {projects.map((project) => (
+        <article key={project.title} className="flex min-w-0 flex-col">
           <Image
             src={project.imageUrl}
             alt={project.title}
-            width={400}
-            height={200}
+            width={640}
+            height={360}
+            className="aspect-video w-full rounded-lg border border-border object-cover"
           />
-          <div className="flex flex-row flex-wrap justify-center w-11/12 gap-1">
-            {project.technologes.map((technology, index) => (
-              <Badge
-                key={index}
-                className="text-gray-500 bg-slate-200 dark:text-gray-300 dark:bg-slate-800"
+          <h2 className="mt-3.5 text-[17px] leading-[1.3] font-semibold">
+            {project.title}
+          </h2>
+          <p className="mt-1 text-sm leading-[1.45] text-(--soft)">
+            {project.description}
+          </p>
+          <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">
+            {project.technologes.join(" · ")}
+          </p>
+          <div className="mt-3 flex gap-5 text-sm font-medium">
+            {project.website && (
+              <a
+                href={project.website}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-4"
               >
-                {technology}
-              </Badge>
-            ))}
+                Website ↗
+              </a>
+            )}
+            {project.source && (
+              <a
+                href={project.source}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-4"
+              >
+                Source ↗
+              </a>
+            )}
           </div>
-          <div className="flex flex-col justify-end w-10/12 h-full gap-2">
-            <h4>{project.title}</h4>
-            <p className="dark:text-gray-400">{project.description}</p>
-            <div className="flex flex-row w-full gap-2">
-              {project.source && (
-                <Button className="w-16 h-8 text-[10px]">
-                  <a
-                    href={project.source}
-                    target="_blank"
-                    className="flex flex-row items-center gap-1"
-                  >
-                    <Container />
-                    Source
-                  </a>
-                </Button>
-              )}
-              {project.website && (
-                <Button className="w-14 h-8 text-[10px]">
-                  <a
-                    href={project.website}
-                    target="_blank"
-                    className="flex flex-row items-center gap-1"
-                  >
-                    <Globe />
-                    Site
-                  </a>
-                </Button>
-              )}
-            </div>
-          </div>
-        </div>
+        </article>
       ))}
     </section>
   );

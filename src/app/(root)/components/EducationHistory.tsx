@@ -1,6 +1,3 @@
-"use client";
-
-import { Separator } from "@/atoms/separator";
 import Image from "next/image";
 
 interface Education {
@@ -29,32 +26,30 @@ const educations: Education[] = [
 ]
 
 export default function EducationHistory() {
-    return (<div className="flex flex-col p-7 gap-7 rounded-xl border-1 border-gray-300 dark:border-neutral-800">
-        {educations.map((education, index) => (
-            <div key={index} className="flex flex-row gap-8">
-                <div className="flex flex-col items-center gap-1 sm:gap-2">
-                    <div className="w-11 h-11 sm:w-[50px] sm:h-[50px] relative flex-shrink-0">
-                        <Image
-                            src={education.institutionImageUrl}
-                            alt={`${education.institution} Logo`}
-                            fill
-                            sizes="(max-width: 640px) 44px, 50px"
-                            className="rounded-2xl object-cover"
-                            priority={index === 1}
-                        />
-                    </div>
-                    {index < educations.length - 1 && (
-                        <Separator
-                            orientation="vertical"
-                            className="border-[1px]"
-                        />
-                    )}
-                </div>
-                <div className="flex flex-col gap-1">
-                    <h3 className="font-bold text-sm sm:text-lg">{education.title}</h3>
-                    <h4 className="text-sm sm:text-md dark:text-gray-400">{education.institution}</h4>
-                </div>
-            </div>
-        ))}
-    </div>);
+  return (
+    <section id="education" className="flex flex-col gap-5">
+      <h2 className="font-serif text-[28px] leading-[1.1] lg:text-3xl">
+        Education
+      </h2>
+      {educations.map((education, index) => (
+        <div key={index} className="flex items-start gap-3 lg:gap-3.5">
+          <Image
+            src={education.institutionImageUrl}
+            alt={`${education.institution} Logo`}
+            width={36}
+            height={36}
+            className="h-9 w-9 flex-none rounded-lg object-cover"
+          />
+          <div className="min-w-0">
+            <h3 className="text-[14.5px] leading-[1.3] font-semibold">
+              {education.title}
+            </h3>
+            <p className="mt-0.5 text-[13.5px] text-muted-foreground">
+              {education.institution}
+            </p>
+          </div>
+        </div>
+      ))}
+    </section>
+  );
 }

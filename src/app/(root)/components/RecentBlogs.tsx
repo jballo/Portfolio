@@ -1,61 +1,62 @@
-"use client";
+import Link from "next/link";
 
-import { Button } from "@/atoms/button";
-import { Separator } from "@/atoms/separator";
-import { ArrowRight } from "lucide-react";
-import { useRouter } from "next/navigation";
+interface RecentPost {
+  url: string;
+  title: string;
+  blurb: string;
+  date: string;
+}
+
+const recentPosts: RecentPost[] = [
+  {
+    url: "https://medium.com/@jballo/building-server-side-api-key-encryption-with-convex-and-node-js-crypto-29f69e0de8c6",
+    title:
+      "Building Server-Side API Key Encryption with Convex and Node.js Crypto",
+    blurb:
+      "A production-ready guide to securely encrypting user provided API keys with per user AES-256-GCM encryption and scrypt key derivation using Convex and Node.js—without ever storing plaintext secrets.",
+    date: "Jan 2026",
+  },
+  {
+    url: "https://medium.com/@jballo/evaluating-llm-responses-with-rag-and-deepeval-1e3e8889c177",
+    title: "Evaluating LLM Responses with RAG and DeepEval",
+    blurb:
+      "Built a scalable API for evaluation 6+ LLM responses based off of scraped content",
+    date: "Apr 2025",
+  },
+];
 
 export default function RecentBlogs() {
-  const router = useRouter();
-
   return (
-    <section className="flex flex-col w-full gap-4">
-      <div className="flex flex-row justify-between w-full">
-        <h2 className="text-3xl">Recent Posts</h2>
-        <Button variant="link" onClick={() => router.push("/blog")}>
-          view more <ArrowRight />
-        </Button>
+    <section id="writing" className="flex flex-col">
+      <div className="flex items-baseline justify-between gap-4 border-b border-border pb-2">
+        <h2 className="font-serif text-[28px] leading-[1.1] lg:text-3xl">
+          Recent Posts
+        </h2>
+        <Link href="/blog" className="text-sm underline underline-offset-4">
+          All posts →
+        </Link>
       </div>
-      <div className="flex flex-col w-full border-1 rounded-xl dark:border-neutral-800">
+      {recentPosts.map((post) => (
         <a
-          href="https://medium.com/@jballo/building-server-side-api-key-encryption-with-convex-and-node-js-crypto-29f69e0de8c6"
+          key={post.url}
+          href={post.url}
           target="_blank"
+          rel="noreferrer"
+          className="flex flex-col gap-1.5 border-b border-border py-3.5 md:flex-row md:justify-between md:gap-8 md:py-[18px]"
         >
-          <div className="flex flex-col w-full p-8 gap-2">
-            <h3 className="font-bold">
-              Building Server-Side API Key Encryption with Convex and Node.js
-              Crypto
-            </h3>
-            <div className="flex flex-row w-full justify-between">
-              <p className="dark:text-gray-400">
-                A production-ready guide to securely encrypting user provided
-                API keys with per user AES-256-GCM encryption and scrypt key
-                derivation using Convex and Node.js—without ever storing
-                plaintext secrets.
-              </p>
-              <p>Jan 2026</p>
-            </div>
-          </div>
+          <span className="flex min-w-0 flex-col gap-1.5">
+            <span className="text-[15px] leading-[1.35] font-semibold md:text-[15.5px]">
+              {post.title}
+            </span>
+            <span className="hidden text-sm leading-normal text-muted-foreground md:block">
+              {post.blurb}
+            </span>
+          </span>
+          <span className="text-[13px] whitespace-nowrap text-muted-foreground md:text-sm">
+            {post.date}
+          </span>
         </a>
-        <Separator />
-        <a
-          href="https://medium.com/@jballo/evaluating-llm-responses-with-rag-and-deepeval-1e3e8889c177"
-          target="_blank"
-        >
-          <div className="flex flex-col w-full p-8 gap-2">
-            <h3 className="font-bold">
-              Evaluating LLM Responses with RAG and DeepEval
-            </h3>
-            <div className="flex flex-row w-full justify-between">
-              <p className="dark:text-gray-400">
-                Built a scalable API for evaluation 6+ LLM responses based off
-                of scraped content
-              </p>
-              <p>Apr 2025</p>
-            </div>
-          </div>
-        </a>
-      </div>
+      ))}
     </section>
   );
 }
