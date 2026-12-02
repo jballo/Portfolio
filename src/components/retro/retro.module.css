@@ -1,0 +1,499 @@
+.shell {
+  --tile-h: max(1200px, 100dvh);
+  --tile-w: calc(var(--tile-h) * 1.6);
+  --case-top: #e4e1d3;
+  --case-mid: #d9d6c6;
+  --case-low: #cfcbba;
+  --screen: #171716;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100dvh;
+  min-height: 520px;
+  box-sizing: border-box;
+  padding: 24px clamp(10px, 1.8vw, 26px) 30px;
+  overflow: hidden;
+  background: #0b1026;
+  color: #eceae4;
+}
+
+.skip {
+  position: absolute;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #eceae4;
+  color: #171716;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+.sky {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+}
+
+.skyRow {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100vw + var(--tile-w));
+  height: var(--tile-h);
+  background-repeat: repeat-x;
+  background-size: var(--tile-w) var(--tile-h);
+  image-rendering: pixelated;
+}
+
+.stars {
+  background-image: url("/sky/sky.png");
+}
+
+.far {
+  background-image: url("/sky/clouds-far.png");
+  animation: drift 540s linear infinite;
+  will-change: transform;
+}
+
+.near {
+  background-image: url("/sky/clouds-near.png");
+  animation: drift 300s linear infinite;
+  will-change: transform;
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(calc(-1 * var(--tile-w)), 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .far,
+  .near {
+    animation: none;
+  }
+}
+
+.skyLabel {
+  display: none;
+}
+
+.computer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1120px;
+  min-height: 0;
+}
+
+.front {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 30px 44px 0;
+  border-radius: 16px 16px 7px 7px;
+  background:
+    linear-gradient(90deg, rgba(246, 244, 236, 0.9) 0, rgba(246, 244, 236, 0) 14px),
+    linear-gradient(270deg, rgba(150, 146, 130, 0.75) 0, rgba(150, 146, 130, 0) 14px),
+    linear-gradient(180deg, rgba(250, 248, 241, 0.95) 0, rgba(250, 248, 241, 0) 14px),
+    linear-gradient(0deg, rgba(150, 146, 130, 0.6) 0, rgba(150, 146, 130, 0) 8px),
+    linear-gradient(180deg, var(--case-top) 0%, var(--case-mid) 28%, var(--case-low) 100%);
+}
+
+.recess,
+.tube,
+.crt {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.recess {
+  box-sizing: border-box;
+  padding: 18px;
+  border-radius: 46px;
+  background: #cdc9b8;
+  box-shadow:
+    inset 0 12px 14px -8px rgba(60, 55, 35, 0.5),
+    inset 10px 0 12px -8px rgba(60, 55, 35, 0.25),
+    inset 0 -10px 12px -8px rgba(255, 255, 255, 0.8),
+    inset -10px 0 12px -8px rgba(255, 255, 255, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.6),
+    0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.tube {
+  padding: 13px;
+  border-radius: 28px;
+  background: #0b0b0a;
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 4px 10px #000,
+    0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.crt {
+  --background: var(--screen);
+  --foreground: #eceae4;
+  --muted-foreground: #a9a69d;
+  --border: #33322f;
+  --soft: #c9c6bd;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--screen);
+  box-shadow: 0 0 22px rgba(200, 210, 225, 0.08);
+}
+
+.scroller {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #4b4a45 transparent;
+  outline: none;
+}
+
+.scroller:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(236, 234, 228, 0.55);
+}
+
+.page {
+  box-sizing: content-box;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px clamp(18px, 2.6vw, 36px) 72px;
+}
+
+.glass {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 18%, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(ellipse 75% 75% at 50% 50%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.3) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 3px 16px rgba(0, 0, 0, 0.7);
+}
+
+.band {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px -24px 0;
+  padding: 6px 0;
+}
+
+.groove {
+  flex: 0 0 3px;
+  border-radius: 2px;
+  background: #8f8b7b;
+  box-shadow: 0 1px 0 #f3f0e5;
+}
+
+.drive {
+  position: absolute;
+  top: 2px;
+  right: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slot {
+  width: 250px;
+  height: 11px;
+  border-radius: 3px;
+  background: #050505;
+  box-shadow:
+    0 0 0 3px #d4d0c0,
+    inset 0 2px 2px #000;
+}
+
+.disk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  height: 30px;
+  margin-top: -2px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, #1d1d1f 0%, #3b3b3e 30%, #46464a 100%);
+  box-shadow:
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 4px 6px -2px rgba(0, 0, 0, 0.55);
+}
+
+.disk:hover .diskLabel,
+.disk:focus-visible .diskLabel {
+  background: #fff;
+}
+
+.diskLabel {
+  padding: 2px 12px;
+  border-radius: 2px;
+  background: #f1eee3;
+  color: #1c1b18;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.strip {
+  display: flex;
+  flex: 0 0 50px;
+  align-items: center;
+  gap: 18px;
+  padding: 0 2px;
+}
+
+.badge {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    #e40303 0 16.6%,
+    #ff8c00 16.6% 33.3%,
+    #ffed00 33.3% 50%,
+    #008026 50% 66.6%,
+    #24408e 66.6% 83.3%,
+    #732982 83.3% 100%
+  );
+  box-shadow:
+    0 0 0 3px #cbc7b6,
+    0 0 0 4px rgba(255, 255, 255, 0.5),
+    inset 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+.keys {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  margin-left: 14px;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #e9e6d9 0%, #d6d2c2 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+    0 1px 0 #8f8b7b,
+    0 2px 3px rgba(40, 35, 20, 0.3);
+  color: #3a372f;
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+
+.key:hover {
+  background: linear-gradient(180deg, #f4f1e6 0%, #dedbcc 100%);
+  color: #1c1b18;
+}
+
+.key:active {
+  transform: translateY(1px);
+}
+
+.key:focus-visible,
+.disk:focus-visible {
+  outline: 2px solid #1c1b18;
+  outline-offset: 2px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.name {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #5a564a;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.base {
+  flex: 0 0 28px;
+  margin: 0 -10px;
+  border-radius: 4px 4px 0 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0, rgba(0, 0, 0, 0.1) 60%, rgba(0, 0, 0, 0.25) 100%),
+    repeating-linear-gradient(90deg, #b4b0a0 0, #b4b0a0 5px, #86826f 5px, #86826f 8px);
+  box-shadow:
+    inset 3px 0 4px -1px rgba(0, 0, 0, 0.5),
+    inset -3px 0 4px -1px rgba(0, 0, 0, 0.5),
+    0 -1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.bar {
+  display: none;
+}
+
+@media (min-width: 768px) and (max-height: 780px) {
+  .shell {
+    padding-top: 12px;
+    padding-bottom: 14px;
+  }
+
+  .front {
+    padding-top: 18px;
+  }
+
+  .band .groove:nth-child(n + 4) {
+    display: none;
+  }
+
+  .strip {
+    flex-basis: 42px;
+  }
+
+  .base {
+    flex-basis: 18px;
+  }
+}
+
+@media (max-width: 767px), (max-height: 540px) {
+  .shell {
+    align-items: stretch;
+    min-height: 0;
+    padding: 0;
+    background: var(--screen);
+  }
+
+  .sky {
+    position: relative;
+    inset: auto;
+    flex: 0 0 96px;
+    background: #0b1026;
+  }
+
+  .skyRow {
+    bottom: -250px;
+  }
+
+  .skyLabel {
+    position: absolute;
+    z-index: 1;
+    bottom: 12px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skyLabel .badge {
+    width: 18px;
+    height: 18px;
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.35);
+  }
+
+  .skyLabel .name {
+    color: #eceae4;
+    font-size: 20px;
+  }
+
+  .computer {
+    max-width: none;
+  }
+
+  .front {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .recess,
+  .tube {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .crt {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .glass,
+  .band,
+  .strip,
+  .base {
+    display: none;
+  }
+
+  .page {
+    max-width: none;
+    padding: 18px 20px 44px;
+  }
+
+  .bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 auto;
+    gap: 6px;
+    padding: 9px 10px calc(11px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, var(--case-top) 0%, var(--case-mid) 40%, var(--case-low) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 -1px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .bar .key {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 32px;
+    padding: 0 3px;
+    font-size: 11.5px;
+  }
+
+  .bar .resumeKey,
+  .bar .resumeKey:hover {
+    background: linear-gradient(180deg, #2b2b2d 0%, #48484c 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 1px 0 #151516,
+      0 2px 3px rgba(40, 35, 20, 0.4);
+    color: #f4f1e6;
+    text-shadow: none;
+  }
+}
+
+@media (max-height: 540px) {
+  .sky {
+    flex-basis: 52px;
+  }
+
+  .skyLabel {
+    bottom: 8px;
+  }
+}
