@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import ContributionNote from "./ContributionNote";
 import ResumeLink from "./ResumeLink";
 import ScreenNav from "./ScreenNav";
 import ScreenScroller from "./ScreenScroller";
@@ -81,6 +82,7 @@ export default function RetroShell({ children }: { children: ReactNode }) {
 
           <div className={styles.base} aria-hidden="true" />
         </div>
+        <ContributionNote />
       </div>
 
       <nav aria-label="Résumé and contact" className={styles.bar}>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { Caveat, DM_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import RetroShell from "@/components/retro/RetroShell";
 import { Analytics } from "@vercel/analytics/next";
@@ -7,6 +7,12 @@ import { Analytics } from "@vercel/analytics/next";
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  preload: false,
 });
 
 const instrumentSerif = Instrument_Serif({
@@ -35,7 +41,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${dmSans.variable} ${instrumentSerif.variable} font-sans antialiased`}
+        className={`${dmSans.variable} ${instrumentSerif.variable} ${caveat.variable} font-sans antialiased`}
       >
         <RetroShell>{children}</RetroShell>
         <Analytics />
