@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { homeSections } from "./links";
 
 const pages = [
   { label: "Home", href: "/" },
@@ -16,7 +15,7 @@ export default function ScreenNav() {
   return (
     <nav
       aria-label="Site"
-      className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[15px] font-medium"
+      className="text-[15px] font-medium"
     >
       <ul className="flex gap-5 md:gap-6">
         {pages.map((page) => {
@@ -38,17 +37,6 @@ export default function ScreenNav() {
           );
         })}
       </ul>
-      {pathname === "/" && (
-        <ul className="hidden gap-6 text-sm text-muted-foreground md:flex">
-          {homeSections.map((section) => (
-            <li key={section.href}>
-              <a href={section.href} className="hover:text-foreground">
-                {section.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
     </nav>
   );
 }
