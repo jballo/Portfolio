@@ -44,6 +44,7 @@ export interface RecentContributions {
 }
 
 interface CalendarResponse {
+  errors?: unknown[];
   data?: {
     user?: {
       contributionsCollection?: {
@@ -77,10 +78,13 @@ export async function getRecentContributions(
       },
       body: JSON.stringify({ query: QUERY, variables: { login: GITHUB_LOGIN } }),
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) return null;
 
     const json = (await response.json()) as CalendarResponse;
+    if (json.errors?.length) return null;
+
     const calendarWeeks =
       json.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
     if (!calendarWeeks || calendarWeeks.length < weekCount) return null;
