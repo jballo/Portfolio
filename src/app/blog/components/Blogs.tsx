@@ -1,9 +1,5 @@
 "use client";
 
-import { Button } from "@/atoms/button";
-import { Input } from "@/atoms/input";
-import { Separator } from "@/atoms/separator";
-import { Delete } from "lucide-react";
 import { useState } from "react";
 
 interface Blog {
@@ -63,42 +59,56 @@ const blogs: Blog[] = [
 
 export default function Blogs() {
   const [searchText, setSearchText] = useState<string>("");
+  const matchingBlogs = blogs.filter((blog) =>
+    blog.title.toLowerCase().includes(searchText.toLowerCase())
+  );
 
   return (
-    <section className="flex flex-col w-full gap-4">
-      <div className="flex flex-row justify-between w-full gap-2">
-        <Input
-          type="text"
+    <section className="flex flex-col gap-2">
+      <div className="flex items-center gap-2">
+        <input
+          type="search"
+          aria-label="Search blog posts"
           placeholder="Search for blog..."
           value={searchText}
-          onChange={(e) => setSearchText(e.target.value)}
+          onChange={(event) => setSearchText(event.target.value)}
+          className="h-10 w-full min-w-0 rounded-lg border border-border bg-white/[0.04] px-3.5 text-[15px] outline-none placeholder:text-muted-foreground focus-visible:border-foreground/60"
         />
-        <Button variant="ghost" onClick={() => setSearchText("")}>
-          Clear <Delete />
-        </Button>
+        <button
+          type="button"
+          onClick={() => setSearchText("")}
+          className="h-10 flex-none rounded-lg px-3 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:text-foreground"
+        >
+          Clear
+        </button>
       </div>
-      <div className="flex flex-col w-full border-1 rounded-xl">
-        {blogs
-          .filter((blog) =>
-            blog.title.toLowerCase().includes(searchText.toLowerCase())
-          )
-          .map((blog, index) => (
-            <div key={index} className="flex flex-col w-full">
-              <a href={blog.url} target="_blank">
-                <div className="flex flex-col w-full p-8 gap-2">
-                  <h3 className="font-bold">{blog.title}</h3>
-                  <div className="flex flex-row w-full justify-between gap-4">
-                    <p className="dark:text-gray-400">{blog.content}</p>
-                    <p>{blog.date}</p>
-                  </div>
-                </div>
-              </a>
-              {index !==
-                blogs.filter((blog) =>
-                  blog.title.toLowerCase().includes(searchText.toLowerCase())
-                ).length && <Separator />}
-            </div>
-          ))}
+      <div className="flex flex-col">
+        {matchingBlogs.map((blog) => (
+          <a
+            key={blog.url}
+            href={blog.url}
+            target="_blank"
+            rel="noreferrer"
+            className="flex flex-col gap-1.5 border-b border-border py-4 md:flex-row md:justify-between md:gap-8 md:py-[18px]"
+          >
+            <span className="flex min-w-0 flex-col gap-1.5">
+              <span className="text-[15.5px] leading-[1.35] font-semibold">
+                {blog.title}
+              </span>
+              <span className="text-sm leading-normal text-muted-foreground">
+                {blog.content}
+              </span>
+            </span>
+            <span className="text-[13px] whitespace-nowrap text-muted-foreground md:text-sm">
+              {blog.date}
+            </span>
+          </a>
+        ))}
+        {matchingBlogs.length === 0 && (
+          <p className="py-8 text-sm text-muted-foreground">
+            No posts match that search.
+          </p>
+        )}
       </div>
     </section>
   );
