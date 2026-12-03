@@ -7,6 +7,7 @@ interface Project {
   technologes: string[];
   website?: string;
   source?: string;
+  pullRequests?: string[];
 }
 
 const projects: Project[] = [
@@ -26,6 +27,18 @@ const projects: Project[] = [
     ],
     website: "https://www.camino.zone/",
     source: "https://github.com/jballo/camino",
+  },
+  {
+    title: "Nous-core (Open Source)",
+    description:
+      "Merged Moonshot Kimi and Zhipu GLM model providers into an open-source agent OS",
+    imageUrl: "https://opengraph.githubassets.com/1/orthogonalhq/nous-core",
+    technologes: ["typescript"],
+    source: "https://github.com/orthogonalhq/nous-core",
+    pullRequests: [
+      "https://github.com/orthogonalhq/nous-core/pull/398",
+      "https://github.com/orthogonalhq/nous-core/pull/429",
+    ],
   },
   {
     title: "Vallm.chat",
@@ -144,6 +157,17 @@ export default function Projects() {
                 Source ↗
               </a>
             )}
+            {project.pullRequests?.map((pullRequest) => (
+              <a
+                key={pullRequest}
+                href={pullRequest}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-4"
+              >
+                PR #{pullRequest.match(/\/pull\/(\d+)/)?.[1]} ↗
+              </a>
+            ))}
           </div>
         </article>
       ))}

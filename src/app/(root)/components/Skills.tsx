@@ -3,16 +3,16 @@
 import type { ComponentType, SVGProps } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/atoms/tooltip";
 import Convex from "@/icons/Convex";
-import Firebase from "@/icons/Firebase";
-import HuggingFace from "@/icons/Huggingface";
-import Langchain from "@/icons/Langchain";
+import Docker from "@/icons/Docker";
+import FastAPI from "@/icons/Fastapi";
+import LangGraph from "@/icons/Langgraph";
 import Nextjs from "@/icons/Nextjs";
 import PostgreSQL from "@/icons/Postgresql";
+import Python from "@/icons/Python";
 import React from "@/icons/React";
 import Stripe from "@/icons/Stripe";
 import Supabase from "@/icons/Supabase";
 import TailwindCSS from "@/icons/Tailwindcss";
-import TensorFlow from "@/icons/Tensorflow";
 import Typescript from "@/icons/Typescripticon";
 
 interface Skill {
@@ -23,15 +23,15 @@ interface Skill {
 const skills: Skill[] = [
   { name: "Nextjs", Icon: Nextjs },
   { name: "Typescript", Icon: Typescript },
+  { name: "Python", Icon: Python },
   { name: "React", Icon: React },
   { name: "TailwindCSS", Icon: TailwindCSS },
-  { name: "Firebase", Icon: Firebase },
+  { name: "FastAPI", Icon: FastAPI },
   { name: "Convex", Icon: Convex },
   { name: "Supabase", Icon: Supabase },
   { name: "PostgreSQL", Icon: PostgreSQL },
-  { name: "Tensorflow", Icon: TensorFlow },
-  { name: "Huggingface", Icon: HuggingFace },
-  { name: "Langchain", Icon: Langchain },
+  { name: "Docker", Icon: Docker },
+  { name: "LangGraph", Icon: LangGraph },
   { name: "Stripe", Icon: Stripe },
 ];
 
