@@ -33,7 +33,7 @@ const experiences: Experience[] = [
     ],
   },
   {
-    time: "Mar 2024 - Apr 2024",
+    time: "Feb 2024 - Apr 2024",
     company: "Open Avenues Foundation (with Lob)",
     imageUrl:
       "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlAre0uMacof4RtzrDZivg1dLkeU02nhawylSE",
