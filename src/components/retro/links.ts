@@ -1,7 +1,7 @@
 export const RESUME_URL =
-  "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlmjlYr99zBK9YlPhTQzfqtZyd2W1nAaipMFco";
+  "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlGiEDN4Krfb4VW5x78FhpSNPz9asRimtvlD1n";
 
-export const RESUME_FILE_NAME = "ballo_latest.pdf";
+export const RESUME_FILE_NAME = "Jonathan_Ballona_Sanchez_Resume.pdf";
 
 export interface ContactLink {
   label: string;
@@ -14,11 +14,4 @@ export const contactLinks: ContactLink[] = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/jballo/", external: true },
   { label: "GitHub", href: "https://github.com/jballo", external: true },
   { label: "Medium", href: "https://medium.com/@jballo", external: true },
-];
-
-export const homeSections = [
-  { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
-  { label: "Projects", href: "#projects" },
-  { label: "Writing", href: "#writing" },
 ];

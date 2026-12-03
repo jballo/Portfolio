@@ -4,13 +4,15 @@ interface Education {
     title: string,
     institution: string,
     institutionImageUrl: string,
+    time?: string,
 }
 
 
 const educations: Education[] = [
     {
-        title: "Bachelors of Science in Computer Science",
+        title: "Bachelor of Science in Computer Science",
         institution: "University of California, Merced",
+        time: "Aug 2019 - Dec 2023",
         institutionImageUrl: "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlaJJnn1bwkeJVTOC9bPX4tFj17cfKqGzS85Hg"
     },
     {
@@ -47,6 +49,11 @@ export default function EducationHistory() {
             <p className="mt-0.5 text-[13.5px] text-muted-foreground">
               {education.institution}
             </p>
+            {education.time && (
+              <p className="mt-0.5 text-[13px] text-muted-foreground">
+                {education.time}
+              </p>
+            )}
           </div>
         </div>
       ))}

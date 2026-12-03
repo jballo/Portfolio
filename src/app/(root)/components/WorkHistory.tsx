@@ -10,63 +10,49 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
-    time: "Jul 2024 - Feb 2025",
+    time: "Sep 2024 - Feb 2025",
     company: "Headstarter AI",
     imageUrl:
       "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlht2XTyHsIjKfVXpxP8LyzsCTdl2GgbSYRh9r",
-    title: "Software Engineering Resident",
+    title: "Software Engineering Resident (AI Applications)",
     description: [
-      "Crafted and deployed 5+ AI apps using RAG, OpenAI, Pinecone, and Stripe, achieving 98% accuracy with 450+ total users",
-      "Developed a support agent with RAG, OpenAI, and Pinecone, handling 1,000+ queries weekly, boosting accuracy by 40%",
-      "Led a team of 4 engineers using MVC patterns and agile, dedicating 60+ hours to complete 14 projects in 2-week sprints",
+      "Shipped 5+ AI apps, using RAG, OpenAI, Pinecone, and Stripe, reaching 98% accuracy in internal testing",
+      "Developed a support agent, using RAG, OpenAI, and Pinecone, boosting accuracy by 40% on a test set of 1,000+ queries",
+      "Led a team of 4 engineers using MVC and agile, shipping 14 projects in 2-week sprints, each demoed to Headstarter’s founders",
     ],
   },
   {
-    time: "Jul 2024 - Sep 2024",
-    company: "Pixeland Technologies Inc",
+    time: "Jul 2024 - Aug 2024",
+    company: "The Build Fellowship",
     imageUrl:
-      "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlzlyDfhMpquRNMztrJOhx8BUkwCIHsV64TZAj",
-    title: "Software Engineering Fellow",
+      "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlwuU692eiHCuZ8gemBEnq61USjYR9DW4lwPhs",
+    title: "Build Student Consultant, Software Development",
     description: [
-      "Created a scalable virtual office platform with React, Redux, and Firebase, boosting engagement by 30% across 10 teams",
-      "Engineered real-time sync with Firebase, improving interactions for 2,000+ users with 20% reduced latency",
-      "Developed WebRTC server with Express, optimizing video calls, cutting setup time by 30%, and supporting 500+ calls daily",
+      "Created multiplayer movement for an experiential learning project, using Firebase and Redux, keeping 5 devices on one office map",
+      "Built peer-to-peer video calls, using simple-peer and Socket.IO, halving call offers by having one side of each pair start the call",
     ],
   },
   {
-    time: "Feb 2024 - Apr 2024",
-    company: "Lob",
+    time: "Mar 2024 - Apr 2024",
+    company: "Open Avenues Foundation (with Lob)",
     imageUrl:
-      "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlw6BXAv0eiHCuZ8gemBEnq61USjYR9DW4lwPh",
-    title: "Software Engineering Intern",
+      "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlAre0uMacof4RtzrDZivg1dLkeU02nhawylSE",
+    title: "Software Engineering Micro-Intern",
     description: [
-      "Implemented authentication system with React and Auth0, reducing unauthorized access by 3% for 10,000+ users",
-      "Optimized PostgreSQL and ExpressJS queries, reducing response time by 50% for 5,000+ active users",
-      "Enhanced React components and ExpressJS code, improving page load times by 15% for 7,500+ users",
+      "Scoped user and event data to the signed-in account, using Auth0 user IDs, fixing a bug that let every account see every event",
+      "Reworked the Users page data loading, using one account-scoped request, cutting API requests on page load from 3 to 1",
     ],
   },
   {
     time: "Jul 2023 - Dec 2023",
-    company: "Sweep",
+    company: "SWEEP",
     imageUrl:
       "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlRUxw9BQWU7S1ANbaLGOvYK8t4rxizndTBemP",
     title: "Software Engineering Intern",
     description: [
-      "Built automated document processing application with Docker and Flask, boosting efficiency by 40% for 1,000+ PDFs daily",
-      "Integrated gpt-3.5 turbo powered virtual assistant for data insights, reducing errors by 20% in 3,000+ reviews weekly",
-      "Devised a text compression algorithm, cutting file sizes by 30% and increasing speed by 40% for 2,000+ transfers daily",
-    ],
-  },
-  {
-    time: "Jun 2023 - Aug 2023",
-    company: "Open Avenues (Remix Labs)",
-    imageUrl:
-      "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlAre0uMacof4RtzrDZivg1dLkeU02nhawylSE",
-    title: "Software Engineering Intern",
-    description: [
-      "Connected 5+ external APIs using the RemixBuilder no-code platform, unlocking access to over 10k data points weekly",
-      "Automated data analysis tasks via RemixBuilder’s no-code interface, reducing manual report preparation time by 15%",
-      "Implemented automated data validation rules with RemixBuilder’s tools, improving data accuracy by 30%",
+      "Added PDF info extraction routes, using Flask, improving processing efficiency by 3% in test runs",
+      "Integrated an OpenAI model provider, using gpt-3.5-turbo, cutting review errors 20% on a golden eval set of 100+ documents",
+      "Implemented PDF data compression, using Flask, cutting file sizes 30% and transfer time 40% in benchmarks on 100+ documents",
     ],
   },
 ];
