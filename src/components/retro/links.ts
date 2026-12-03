@@ -15,10 +15,3 @@ export const contactLinks: ContactLink[] = [
   { label: "GitHub", href: "https://github.com/jballo", external: true },
   { label: "Medium", href: "https://medium.com/@jballo", external: true },
 ];
-
-export const homeSections = [
-  { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
-  { label: "Projects", href: "#projects" },
-  { label: "Writing", href: "#writing" },
-];

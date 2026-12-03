@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { homeSections } from "@/components/retro/links";
 import Skills from "./Skills";
 
 export default function Hero() {
@@ -29,13 +28,6 @@ export default function Hero() {
       <div className="col-span-2 mt-3.5 lg:col-span-1">
         <Skills />
       </div>
-      <ul className="col-span-2 mt-3.5 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-border pt-3 text-[13.5px] text-muted-foreground md:hidden">
-        {homeSections.map((section) => (
-          <li key={section.href}>
-            <a href={section.href}>{section.label}</a>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
