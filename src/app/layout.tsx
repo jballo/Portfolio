@@ -24,7 +24,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Jonathan Ballona's Portfolio",
   description:
-    "Explore the projects, skills, and experience of Jonathan Ballona Sanchez, a cracked engineer.",
+    "Explore the projects, skills, and experience of Jonathan Ballona Sanchez, an engineer building LLM agents.",
   icons:
     "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnld6MB7bxmRPWeyrM9u3jw0TFsbGNUVd6JS4Al",
 };
