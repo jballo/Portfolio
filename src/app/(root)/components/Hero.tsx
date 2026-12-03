@@ -19,11 +19,12 @@ export default function Hero() {
         className="col-start-2 row-start-1 h-[88px] w-[76px] rounded-[10px] object-cover object-[50%_20%] lg:row-span-4 lg:h-[168px] lg:w-[148px] lg:rounded-xl"
       />
       <p className="col-span-2 mt-2.5 text-[14.5px] text-muted-foreground lg:col-span-1 lg:text-base">
-        Software Engineer from Bay Area, CA
+        Engineer from Bay Area, CA
       </p>
       <p className="col-span-2 mt-3.5 max-w-[30em] text-[16.5px] leading-[1.45] text-pretty lg:col-span-1 lg:mt-4 lg:text-lg">
-        I build fast, break fast, fix fast, ship fast. Cracked engineer who
-        lives to learn.
+        I ship fast and learn faster. Lately that means LLM agents: RAG
+        pipelines, hybrid code search and agent workflows, built and deployed
+        end to end.
       </p>
       <div className="col-span-2 mt-3.5 lg:col-span-1">
         <Skills />
