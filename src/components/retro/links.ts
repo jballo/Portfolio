@@ -1,5 +1,5 @@
 export const RESUME_URL =
-  "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlWy8cHRNhYPwBJ2vGy9XNUj418saZtxiuIK6l";
+  "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlRTMaL7QWU7S1ANbaLGOvYK8t4rxizndTBemP";
 
 export const RESUME_FILE_NAME = "Jonathan_Ballona_Sanchez_Resume.pdf";
 
