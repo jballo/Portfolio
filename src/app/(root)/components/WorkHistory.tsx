@@ -11,7 +11,7 @@ interface Experience {
 const experiences: Experience[] = [
   {
     time: "Sep 2024 - Feb 2025",
-    company: "Headstarter AI",
+    company: "Headstarter",
     imageUrl:
       "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlht2XTyHsIjKfVXpxP8LyzsCTdl2GgbSYRh9r",
     title: "Software Engineering Resident (AI Applications)",
@@ -33,7 +33,7 @@ const experiences: Experience[] = [
     ],
   },
   {
-    time: "Mar 2024 - Apr 2024",
+    time: "Feb 2024 - Apr 2024",
     company: "Open Avenues Foundation (with Lob)",
     imageUrl:
       "https://xrqb2mg56u.ufs.sh/f/DbWOBxCL0tnlAre0uMacof4RtzrDZivg1dLkeU02nhawylSE",
